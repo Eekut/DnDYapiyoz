@@ -10,7 +10,7 @@ async function session(){user=(await db.auth.getSession()).data.session?.user;if
 async function lobby(){const rows=check(await db.from('rooms').select('*'));$('rooms').replaceChildren();for(const r of rows){const b=document.createElement('button');b.textContent=r.name;b.onclick=()=>openRoom(r).catch(e=>status(e.message));$('rooms').append(b);}}
 action('login',async()=>{check(await db.auth.signInWithPassword({email:$('email').value,password:$('password').value}));await session();});
 action('signup',async()=>{const r=check(await db.auth.signUp({email:$('email').value,password:$('password').value,options:{emailRedirectTo:location.href.split('#')[0]}}));if(r.session)await session();else status('E-postandaki doğrulama bağlantısını aç, sonra giriş yap.');});
-async function leave(){clearInterval(timer);if(channel){await db.removeChannel(channel);channel=null;}room=null;map=null;urls.clear();renderEpoch++;movementEpoch++;$('tokens').replaceChildren();}
+async function leave(){document.getElementById('characterDialog')?.close();clearInterval(timer);if(channel){await db.removeChannel(channel);channel=null;}room=null;map=null;urls.clear();renderEpoch++;movementEpoch++;$('tokens').replaceChildren();}
 action('logout',async()=>{await leave();check(await db.auth.signOut());user=null;page('auth');});
 function display(){return $('display').value.trim()||'Oyuncu';}
 action('create',async()=>{const name=$('roomName').value.trim();if(!name)throw Error('Oda adı yaz.');const id=check(await db.rpc('create_room',{p_name:name,p_display_name:display()}));await openRoom(check(await db.from('rooms').select('*').eq('id',id).single()));});
@@ -50,6 +50,7 @@ async function renderMap(){
   if(tokenUrl){if(fallback)fallback.remove();if(!im){im=document.createElement('img');im.draggable=false;el.prepend(im);}if(im.getAttribute('src')!==tokenUrl)im.src=tokenUrl;}
   else{if(im)im.remove();if(!fallback){fallback=document.createElement('div');fallback.className='token-initials';el.prepend(fallback);}fallback.textContent=t.name.slice(0,2);}
   el.style.left=t.x+'px';el.style.top=t.y+'px';const sz=current.grid_size*t.size;el.style.width=sz+'px';el.style.height=sz+'px';el.style.opacity=t.hidden?'.45':'';
+  el.ondblclick=()=>{if(t.character_id && (dm||t.owner_id===user.id)) window.openCharacterSheet?.(t.character_id);};
   el.onpointerdown=null;
   if(dm||t.owner_id===user.id){el.onpointerdown=e=>{
    if(dragging||e.button!==0)return;e.preventDefault();dragging=true;movementEpoch++;el.setPointerCapture(e.pointerId);
