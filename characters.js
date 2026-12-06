@@ -10,7 +10,7 @@ let epoch=0;dialog.addEventListener('close',()=>epoch++);
 function run(fn){return async()=>{try{await fn();}catch(e){status(e.message);const notice=dialog.querySelector('.cs-notice');if(notice)notice.textContent=e.message;}};}
 function button(parent,text,fn){const b=el('button',text,parent);b.type='button';b.onclick=run(fn);return b;}
 function shell(title){dialog.replaceChildren();const h=el('div',undefined,dialog);h.className='cs-head';el('h2',title,h);button(h,'Kapat',()=>dialog.close());const notice=el('p','',dialog);notice.className='cs-notice';notice.setAttribute('role','status');if(!dialog.open)dialog.showModal();return el('div',undefined,dialog);}
-function field(parent,label,value,type='text',opts={}){const l=el('label',undefined,parent);el('span',label,l);const i=el(type==='textarea'?'textarea':'input',undefined,l);if(type!=='textarea')i.type=type;i.value=value??'';Object.assign(i,opts);return i;}
+function field(parent,label,value,type='text',opts={}){const l=el('label',undefined,parent);el('span',label,l);const i=el(type==='textarea'?'textarea':'input',undefined,l);if(type!=='textarea')i.type=type;i.value=value??'';for(const [key,val] of Object.entries(opts)){if(key==='list')i.setAttribute('list',String(val));else i[key]=val;}return i;}
 function select(parent,label,values,value){const l=el('label',undefined,parent);el('span',label,l);const s=el('select',undefined,l);for(const [v,t] of values){const o=el('option',t,s);o.value=v;}s.value=value??'';return s;}
 const mod=n=>Math.floor((Number(n)-10)/2), pb=n=>2+Math.floor((Number(n)-1)/4), fmt=n=>n>=0?'+'+n:String(n);
 const arrayText=a=>Array.isArray(a)?a.map(x=>typeof x==='string'?x:JSON.stringify(x)).join('\n'):'';
