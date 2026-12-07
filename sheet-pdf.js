@@ -32,13 +32,28 @@ async function exportSheet16(c){
  box(27,600,558,145,'Weapon attacks & cantrips');txt('NAME',37,632,8,true);txt('HIT / DC',300,632,8,true);txt('DAMAGE / TYPE',400,632,8,true);let attacks=(c.attacks||[]);if(!Array.isArray(attacks))attacks=[];let state=spellState13(c);attacks=[...attacks,...state.cantrips.map(name=>({name}))];for(let i=0;i<5;i++){let a=attacks[i]||{};para(a.name||'',37,650+i*18,250,12,8);txt(a.hit||'',300,650+i*18,8);txt(a.damage||'',400,650+i*18,8);line(35,655+i*18,577,655+i*18)}
  if(attacks.length>5)clipped=true;
  const all=[];let seen=new Set();function add(n,t){n=String(n||'Feature');t=String(t||'').trim();let k=n.toLowerCase().replace(/^level\s+\d+\s*[:–-]\s*/,'');if(seen.has(k))return;seen.add(k);all.push({name:n,text:t})}
- for(let [k,n] of [['class',c.class],['subclass',c.subclass],['race',c.race],['background',c.background],['subrace',c.lineage]]){for(let b of blocks13(k==='subrace'?lineageRecords17(c).find(x=>x.name===n):record(k,n))){if(b.level>c.level||/^(overview|.*progression|.*table)$/i.test(b.name))continue;add(b.name,plain(b.html))}}
+ // Only acquired features; omit introductory and future progression material.
+ for(let [k,n] of [['class',c.class],['subclass',Number(c.level)>=3?c.subclass:''],['race',c.race],['background',c.background],['subrace',c.lineage]]){
+ if(!n)continue;
+ let subclassSection=false, selectedSubclassSection=false;
+ for(let b of blocks13(k==='subrace'?lineageRecords17(c).find(x=>x.name===n):record(k,n))){
+ let name=String(b.name||''), body=plain(b.html), lvl=Number(b.level||name.match(/\bLevel\s+(\d+)/i)?.[1]||0);
+ if(k==='class'&&/subclass\s*:/i.test(name)){subclassSection=true;selectedSubclassSection=Number(c.level)>=3&&!!c.subclass&&canon13(name.split(/subclass\s*:/i).pop())===canon13(c.subclass);continue;}
+ if(k==='class'&&subclassSection&&!selectedSubclassSection)continue;
+ if(lvl>Number(c.level)||/^(overview(?: \d+)?|.*progression|.*table|as a (?:level \d+|multiclass) character|.*class features)$/i.test(name))continue;
+ if(k==='class'&&new RegExp('^'+c.class+' Features$','i').test(name)){
+ let rows=body.split('\n');let header=rows.find(x=>/^Level\s*\|/i.test(x)), active=rows.find(x=>new RegExp('^'+Number(c.level)+'\\s*\\|').test(x));if(header&&active)add(name+' — current level',header+'\n'+active);continue;
+ }
+ add(name,body);
+ }}
  for(let x of DataEngine.features(lib,c))if(!x.level||x.level<=c.level)add(x.name,plain(entry13(x.entries||x.entry)));
  for(let s of String(c.features||'').split('\n').filter(Boolean))add(s,'');
- let cursor=0,remain=null;function featuresArea(x,y,w,h){box(x,y,w,h,'Features & traits');let colW=(w-32)/2;for(let col=0;col<2;col++){let xx=x+10+col*(colW+12),yy=y+33,bottom=y+h-8;while(yy+12<=bottom&&(remain||cursor<all.length)){if(!remain){let f=all[cursor++];remain={name:f.name,lines:lines(f.text,colW,8.5),first:true}}let head=remain.first?remain.name:remain.name+' (continued)';let hl=lines(head,colW,9);if(yy+hl.length*11+12>bottom)break;hl.forEach(t=>{txt(t,xx,yy,9,true);yy+=11});remain.first=false;while(remain.lines.length&&yy+10<=bottom){txt(remain.lines.shift(),xx,yy,8.5);yy+=11.5}if(remain.lines.length)break;remain=null;yy+=7}if(col===0)line(x+w/2,y+25,x+w/2,y+h-7)}}
+ let cursor=0,remain=null;function featuresArea(x,y,w,h){box(x,y,w,h,'Features & traits');let colW=(w-32)/2;for(let col=0;col<2;col++){let xx=x+10+col*(colW+12),yy=y+33,bottom=y+h-8;while(yy+12<=bottom&&(remain||cursor<all.length)){if(!remain){let f=all[cursor++];remain={name:f.name,lines:lines(f.text,colW,8.5),first:true}}let head=remain.first?remain.name:remain.name+' (continued)';let hl=lines(head,colW,9).slice(0,4);if(yy+hl.length*11+12>bottom)break;hl.forEach(t=>{txt(t,xx,yy,9,true);yy+=11});remain.first=false;while(remain.lines.length&&yy+10<=bottom){txt(remain.lines.shift(),xx,yy,8.5);yy+=11.5}if(remain.lines.length)break;remain=null;yy+=7}if(col===0)line(x+w/2,y+25,x+w/2,y+h-7)}}
  let items=(c.equipment||[]),idx=0;function equipmentArea(x,y,w,h){box(x,y,w,h,'Equipment');txt('ITEM',x+10,y+34,8,true);txt('QTY',x+w-125,y+34,8,true);txt('WEIGHT',x+w-12,y+34,8,true,'right');let n=Math.floor((h-48)/16);for(let j=0;j<n;j++){let item=items[idx];let yy=y+49+j*16;if(item){idx++;para(item.name,x+10,yy,w-145,11,8.5);txt(item.quantity??item.qty??1,x+w-120,yy,8);txt(item.known?item.weight+' lb':dash,x+w-12,yy,8,false,'right')}line(x+8,yy+4,x+w-8,yy+4)}}
  page('Features & equipment');featuresArea(27,116,558,420);equipmentArea(27,546,558,161);txt('Carried: '+weight(c)+' lb     Capacity: '+capacity172(c)+' lb     Push / drag / lift: '+capacity172(c)*2+' lb',29,728,9,true);
- page('Additional features & equipment');featuresArea(27,116,558,418);equipmentArea(27,544,558,132);box(27,685,558,60,'Inventory notes');para(c.inventory,37,717,535,22);if(remain||cursor<all.length||idx<items.length){clipped=true;txt('Additional entries remain in the digital character sheet.',29,751,8,true)}
+ page('Additional features & equipment');if(idx<items.length){featuresArea(27,116,558,418);equipmentArea(27,544,558,132);}else{featuresArea(27,116,558,559);}box(27,685,558,60,'Inventory notes');para(c.inventory,37,717,535,22);
+ while(remain||cursor<all.length){page('Additional features & traits');featuresArea(27,116,558,629);}
+ while(idx<items.length){page('Additional equipment');equipmentArea(27,116,558,629);}
  page('Identity & backstory');box(27,116,204,245,'Character appearance');if(c.portrait&&/^data:image\//.test(c.portrait)){try{let img=new Image();img.src=c.portrait;await img.decode();let r=Math.min(184/img.width,210/img.height);g.drawImage(img,129-img.width*r/2,140+(210-img.height*r)/2,img.width*r,img.height*r)}catch{txt('Portrait unavailable',129,240,9,false,'center')}}else txt('Character portrait',129,240,9,false,'center');
  box(241,116,344,160,'Identity');row('Alignment',c.alignment,251,149,324);row('Faith',c.faith,251,168,324);row('Species',speciesName17(c),251,187,324);row('Background',c.background,251,206,324);row('Size',size172(c),251,225,324);row('Height',c.height,251,244,324);row('Body weight',c.bodyWeight,251,263,324);
  box(241,286,344,75,'Appearance');para(c.appearance,251,318,324,35);box(27,371,558,143,'Personality');para(c.personality,37,403,538,105);box(27,524,558,221,'Backstory & notes');para(c.notes,37,556,538,180);
