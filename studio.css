@@ -51,3 +51,6 @@
 
 /* V2.0.4.1: nonblocking full-screen dice layer */
 .roll-overlay181.dice-overlay2041{background:transparent;display:block;padding:0;pointer-events:none}.dice-stage2041{position:absolute;inset:0;pointer-events:none}.dice-stage2041 canvas{display:block;width:100%;height:100%}.dice-overlay2041 .roll-card181{position:absolute;right:20px;bottom:64px;width:min(340px,calc(100vw - 40px));max-height:40vh;overflow:auto;padding:16px 20px;pointer-events:auto;border-radius:12px;box-shadow:0 5px 25px #0004}.dice-overlay2041 .roll-card181 h2{font-size:18px;margin:0 24px 4px 0}.dice-overlay2041 .roll-card181 p{margin:5px 0}.dice-overlay2041 .roll-total1941{font-size:30px;min-height:0}.dice-overlay2041 .roll-close181{min-width:30px;padding:3px 8px}
+
+/* 2.0.4.2 */
+.custom-dice2042{position:fixed;left:18px;bottom:0;width:min(260px,calc(50vw - 24px));z-index:79;background:var(--white);border:1px solid var(--line);border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 -4px 25px #0003}.dice-form2042{padding:12px;max-height:70vh;overflow:auto}.dice-form2042 .field{margin-bottom:8px}.dice-form2042>button{width:100%;margin-top:5px}@media(max-width:650px){.custom-dice2042{left:6px;width:46vw}.chat194{right:6px;width:46vw}.chat-toggle194{padding:10px 8px;font-size:12px}}
