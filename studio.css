@@ -15,3 +15,6 @@
 
 /* V1.7.7 identity groups */
 .identity-group177{margin:22px 0}.identity-group177 h3{margin:0 0 10px}.identity-subtabs177{display:grid;gap:7px}.identity-detail177{border:1px solid var(--line);border-radius:8px;background:var(--white);overflow:hidden}.identity-detail177 summary{cursor:pointer;padding:11px 14px;font-weight:600;color:var(--ink)}.identity-detail177[open] summary{border-bottom:1px solid var(--line)}.identity-content177{padding:12px 14px}.identity-content177 p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.identity-content177 .field{margin:0}
+
+/* V1.7.8 */
+.passives178,.languages178{margin-top:22px}.passives-grid178{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.passives-grid178 .metric{padding:9px 3px;text-align:center;min-width:0}.passives-grid178 .metric small{font-size:10px;line-height:1.25;display:block;overflow-wrap:anywhere}.passives-grid178 .metric strong{font-size:23px}.languages178 p{padding:12px 14px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere;margin:0}.languages178 h3,.passives178 h3{margin-bottom:10px}
