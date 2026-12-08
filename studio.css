@@ -12,3 +12,6 @@
 
 /* V1.7.6 */
 .identity176{display:grid;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:12px 0 16px}.identity-row176{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,1.5fr);gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--white)}.identity-row176:last-child{border-bottom:0}.identity-row176 span{color:var(--muted)}.identity-row176 strong{white-space:pre-wrap;overflow-wrap:anywhere;text-align:right;font-weight:600}
+
+/* V1.7.7 identity groups */
+.identity-group177{margin:22px 0}.identity-group177 h3{margin:0 0 10px}.identity-subtabs177{display:grid;gap:7px}.identity-detail177{border:1px solid var(--line);border-radius:8px;background:var(--white);overflow:hidden}.identity-detail177 summary{cursor:pointer;padding:11px 14px;font-weight:600;color:var(--ink)}.identity-detail177[open] summary{border-bottom:1px solid var(--line)}.identity-content177{padding:12px 14px}.identity-content177 p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.identity-content177 .field{margin:0}
