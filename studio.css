@@ -48,3 +48,6 @@
 .origin-overview1942{background:var(--green2);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:16px 18px;margin:16px 0;color:var(--ink)}.origin-overview1942 h3{margin:4px 0 8px}.origin-overview1942 p{margin:0;line-height:1.65;overflow-wrap:anywhere}
 
 .dice-card204{max-width:680px;max-height:90vh;overflow:auto}.dice-stage204{margin:12px auto 0;display:grid;justify-items:center;gap:6px}.dice-stage204 canvas{display:block;max-width:100%}.dice-stage204 small{color:var(--muted)}
+
+/* V2.0.4.1: nonblocking full-screen dice layer */
+.roll-overlay181.dice-overlay2041{background:transparent;display:block;padding:0;pointer-events:none}.dice-stage2041{position:absolute;inset:0;pointer-events:none}.dice-stage2041 canvas{display:block;width:100%;height:100%}.dice-overlay2041 .roll-card181{position:absolute;right:20px;bottom:64px;width:min(340px,calc(100vw - 40px));max-height:40vh;overflow:auto;padding:16px 20px;pointer-events:auto;border-radius:12px;box-shadow:0 5px 25px #0004}.dice-overlay2041 .roll-card181 h2{font-size:18px;margin:0 24px 4px 0}.dice-overlay2041 .roll-card181 p{margin:5px 0}.dice-overlay2041 .roll-total1941{font-size:30px;min-height:0}.dice-overlay2041 .roll-close181{min-width:30px;padding:3px 8px}
